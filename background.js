@@ -4,7 +4,7 @@
    enneigées avec sapins, neige en 3 plans, étoile filante
    et traîneau qui traverse le ciel de temps en temps.
    ========================================================== */
-(function () {
+(function () { 
   'use strict';
 
   let canvas, ctx;
