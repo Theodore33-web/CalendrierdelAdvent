@@ -1,0 +1,77 @@
+/* ==========================================================
+   ANIMATIONS DES ICÔNES (classes utilisées dans les SVG)
+   ========================================================== */
+
+svg .i-float,
+svg .i-twinkle,
+svg .i-swing,
+svg .i-pulse,
+svg .i-spin,
+svg .i-flicker,
+svg .i-steam,
+svg .i-blink,
+svg .i-bob,
+svg .i-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+svg .i-float { animation: iFloat 4s ease-in-out infinite; }
+@keyframes iFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+svg .i-bob { animation: iBob 2.6s ease-in-out infinite; }
+@keyframes iBob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-2px) rotate(1.5deg); }
+}
+
+svg .i-twinkle { animation: iTwinkle 2.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes iTwinkle {
+  0%, 100% { opacity: .25; transform: scale(.6); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+svg .i-swing { transform-origin: 50% 0; animation: iSwing 3.2s ease-in-out infinite; }
+@keyframes iSwing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+svg .i-pulse { animation: iPulse 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes iPulse {
+  0%, 100% { transform: scale(1); opacity: .8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+svg .i-spin { animation: iSpin 18s linear infinite; }
+@keyframes iSpin { to { transform: rotate(360deg); } }
+
+svg .i-flicker { animation: iFlicker 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes iFlicker {
+  0%, 100% { transform: scale(1, 1) rotate(0); opacity: 1; }
+  25% { transform: scale(.94, 1.06) rotate(-2deg); opacity: .92; }
+  50% { transform: scale(1.04, .96) rotate(1.5deg); opacity: 1; }
+  75% { transform: scale(.97, 1.04) rotate(-1deg); opacity: .95; }
+}
+
+svg .i-steam { animation: iSteam 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes iSteam {
+  0% { transform: translateY(4px); opacity: 0; }
+  40% { opacity: .7; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+
+svg .i-blink { animation: iBlink 4.5s ease-in-out infinite; transform-origin: center; }
+@keyframes iBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.1); }
+}
+
+svg .i-wave { transform-origin: 50% 90%; animation: iWave 2.8s ease-in-out infinite; }
+@keyframes iWave {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
