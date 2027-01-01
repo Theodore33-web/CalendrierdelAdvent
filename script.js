@@ -1417,7 +1417,9 @@
     /** Jour du 31 décembre (date simulée prise en compte) */
     isNewYearsEve() {
       const n = Dates.now();
-      return n.getMonth() === 11 && n.getDate() === 31;
+      /* 31 déc., 1er et 2 janvier */
+      return (n.getMonth() === 11 && n.getDate() === 31) ||
+             (n.getMonth() === 0 && n.getDate() <= 2);
     },
 
     /** Jours avant le 31 décembre (0 = aujourd'hui, négatif = déjà passé) */
@@ -4575,7 +4577,7 @@
       btn.setAttribute('aria-label', 'Lancer le feu d\'artifice');
     } else if (days > 0) {
       label.textContent = 'Le 31 déc. · J-' + days;
-      btn.setAttribute('aria-label', 'Feu d\'artifice disponible le 31 décembre, dans ' + Util.plural(days, 'jour', 'jours'));
+      btn.setAttribute('aria-label', 'Feu d\'artifice disponible du 31 décembre au 2 janvier, dans ' + Util.plural(days, 'jour', 'jours'));
     } else {
       label.textContent = 'À l\'an prochain';
       btn.setAttribute('aria-label', 'Feu d\'artifice terminé pour cette année');
